@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Rapor SMA Negeri 1 Bangkalan - XI IPS</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#3b82f6',
+                        accent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 min-h-screen text-slate-800 font-sans pb-16">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-white shadow-xl sticky top-0 z-50 border-b border-blue-800/50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 text-center md:text-left">
+                <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-md border border-white/20 shadow-inner">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-amber-400"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">SMA NEGERI 1 BANGKALAN</h1>
+                    <p class="text-xs md:text-sm text-blue-200 font-medium tracking-wide">Kalkulator Nilai Rapor • Kelas XI IPS</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="isiSampleData()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Isi Contoh Nilai
+                </button>
+                <button onclick="resetData()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-xl backdrop-blur-md border border-white/20 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Left Column: Identity & Subject Inputs (2 Cols on Desktop) -->
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- Card Identitas -->
+            <section class="bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-bl-full pointer-events-none"></div>
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-user-pen"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Identitas Siswa</h2>
+                        <p class="text-xs text-slate-500">Masukkan data diri siswa sebelum melihat rekapitulasi</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="input-nama" placeholder="Contoh: Budi Santoso" oninput="updateIdentitas()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition text-sm font-medium bg-slate-50/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">No. Absen</label>
+                        <input type="text" id="input-absen" placeholder="Contoh: 08" oninput="updateIdentitas()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition text-sm font-medium bg-slate-50/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kelas</label>
+                        <input type="text" id="input-kelas" value="XI IPS" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 text-sm font-bold cursor-not-allowed">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card Mata Pelajaran & TP Input -->
+            <section class="bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/50 border border-slate-100">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Daftar Mata Pelajaran & TP</h2>
+                            <p class="text-xs text-slate-500">Isi nilai Tujuan Pembelajaran (0 - 100) untuk setiap mapel</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full border border-indigo-100">14 Mapel</span>
+                </div>
+
+                <!-- Container Mata Pelajaran -->
+                <div id="mapel-container" class="space-y-4">
+                    <!-- Dinamis terisi oleh JavaScript -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Column: Live Summary / Dashboard (1 Col on Desktop) -->
+        <div class="lg:col-span-1 space-y-6">
+
+            <!-- Sticky Summary Card -->
+            <div class="sticky top-24 space-y-6">
+                
+                <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 rounded-3xl p-6 text-white shadow-2xl border border-blue-900/50 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Header Rapor Preview -->
+                    <div class="text-center pb-5 border-b border-white/10 mb-5 relative z-10">
+                        <span class="inline-block px-3 py-1 bg-amber-400/20 border border-amber-400/30 text-amber-300 rounded-full text-xs font-bold tracking-wider mb-2">REKAPITULASI RATA-RATA</span>
+                        <h3 id="preview-nama" class="text-lg font-extrabold tracking-tight truncate">Belum ada nama</h3>
+                        <p class="text-xs text-blue-300 mt-0.5">Absen: <span id="preview-absen">-</span> | Kelas: XI IPS</p>
+                    </div>
+
+                    <!-- Rata-Rata Besar -->
+                    <div class="bg-white/5 backdrop-blur-md rounded-2xl p-5 border border-white/10 text-center mb-6 relative z-10 shadow-inner">
+                        <span class="text-xs text-blue-200 font-medium block uppercase tracking-wider mb-1">Nilai Rata-Rata Rapor</span>
+                        <div class="text-5xl font-black text-amber-400 tracking-tight" id="display-rata-rapor">0.00</div>
+                        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 border border-blue-400/30 text-blue-200" id="display-predikat">
+                            <i class="fa-solid fa-award"><span>Predikat: -</span></i>
+                        </div>
+                    </div>
+
+                    <!-- Statistik Cepat -->
+                    <div class="grid grid-cols-2 gap-3 mb-6 relative z-10">
+                        <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10">
+                            <span class="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold">Tertinggi</span>
+                            <span id="stat-highest" class="text-sm font-bold text-emerald-400 truncate block mt-0.5">-</span>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10">
+                            <span class="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold">Terendah</span>
+                            <span id="stat-lowest" class="text-sm font-bold text-rose-400 truncate block mt-0.5">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Aksi Tombol -->
+                    <div class="space-y-3 relative z-10">
+                        <button onclick="cetakRapor()" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 text-sm border border-blue-400/30">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan Rapor (PDF)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Mapel Cepat -->
+                <div class="bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/50 border border-slate-100">
+                    <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-bar text-blue-600"></i> Ringkasan Nilai Mapel
+                    </h3>
+                    <div id="sidebar-mapel-list" class="space-y-3 max-h-[350px] overflow-y-auto pr-1">
+                        <!-- Terisi otomatis -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Cetak / Tampilan Rapor Resmi -->
+    <div id="print-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-start pb-6 border-b border-slate-100">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-900 text-white flex items-center justify-center text-xl font-black">
+                        S1
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-slate-900">SMA NEGERI 1 BANGKALAN</h2>
+                        <p class="text-xs text-slate-500 font-medium">Laporan Hasil Belajar Siswa (Rapor) • Kelas XI IPS</p>
+                    </div>
+                </div>
+                <button onclick="tutupModalCetak()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Detail Siswa di Modal -->
+            <div class="grid grid-cols-2 gap-4 my-6 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm">
+                <div>
+                    <span class="text-slate-500 text-xs block font-semibold uppercase">Nama Siswa</span>
+                    <span id="modal-nama" class="font-bold text-slate-900">-</span>
+                </div>
+                <div>
+                    <span class="text-slate-500 text-xs block font-semibold uppercase">No. Absen / Kelas</span>
+                    <span id="modal-absen-kelas" class="font-bold text-slate-900">-</span>
+                </div>
+            </div>
+
+            <!-- Tabel Hasil Rapor -->
+            <div class="border border-slate-200 rounded-2xl overflow-hidden mb-6">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-3.5 pl-4 font-bold text-xs uppercase tracking-wider">No</th>
+                            <th class="p-3.5 font-bold text-xs uppercase tracking-wider">Mata Pelajaran</th>
+                            <th class="p-3.5 text-center font-bold text-xs uppercase tracking-wider">Jumlah TP</th>
+                            <th class="p-3.5 pr-4 text-right font-bold text-xs uppercase tracking-wider">Nilai Rata-Rata</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modal-tabel-body" class="divide-y divide-slate-100">
+                        <!-- Terisi otomatis -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-blue-50 font-bold text-slate-900 border-t border-blue-100">
+                            <td colspan="3" class="p-3.5 pl-4 uppercase tracking-wider text-xs">Rata-Rata Keseluruhan Rapor</td>
+                            <td class="p-3.5 pr-4 text-right text-base text-blue-900" id="modal-rata-total">0.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Tanda Tangan / Footer Rapor -->
+            <div class="grid grid-cols-2 gap-8 pt-4 text-center text-sm text-slate-600 mb-6">
+                <div>
+                    <p>Mengetahui,</p>
+                    <p class="font-bold text-slate-900 mb-16">Orang Tua / Wali Murid</p>
+                    <p class="border-b border-slate-400 w-48 mx-auto font-semibold text-slate-800">( ................................... )</p>
+                </div>
+                <div>
+                    <p>Bangkalan, <span id="tanggal-sekarang"></span></p>
+                    <p class="font-bold text-slate-900 mb-16">Wali Kelas XI IPS</p>
+                    <p class="border-b border-slate-400 w-48 mx-auto font-semibold text-slate-800">Tim Pengajar SMAN 1</p>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Cetak -->
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                <button onclick="window.print()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-print"></i> Cetak / Print Dokumen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const mapelData = {
+            "PAIBD": 10,
+            "Pendidikan Pancasila": 5,
+            "Bahasa Indonesia": 9,
+            "Matematika": 3,
+            "Bahasa Inggris": 11,
+            "PJOK": 6,
+            "Sejarah": 3,
+            "Seni dan Budaya": 8,
+            "Geografi": 4,
+            "Sosiologi": 2,
+            "Ekonomi": 8,
+            "Bahasa Inggris Tingkat Lanjut": 7,
+            "Informatika": 5,
+            "Bahasa Madura": 10
+        };
+
+        // Inisialisasi Tampilan Form Mapel
+        function initMapelForm() {
+            const container = document.getElementById('mapel-container');
+            container.innerHTML = '';
+
+            let index = 1;
+            for (const [nama, jumlahTp] of Object.entries(mapelData)) {
+                let inputsHTML = '';
+                for (let i = 1; i <= jumlahTp; i++) {
+                    inputsHTML += `
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-bold text-slate-500 mb-1">TP ${i}</span>
+                            <input type="number" min="0" max="100" step="0.1" 
+                                data-mapel="${nama}" data-tp="${i}" 
+                                placeholder="0-100" 
+                                oninput="hitungRataRata()"
+                                class="tp-input px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition bg-white text-center">
+                        </div>
+                    `;
+                }
+
+                const mapelCard = document.createElement('div');
+                mapelCard.className = "bg-slate-50/70 rounded-2xl p-4 border border-slate-200/60 hover:border-blue-200 transition";
+                mapelCard.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">${index}</span>
+                            <h4 class="font-bold text-slate-800 text-sm">${nama}</h4>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 bg-slate-200/70 text-slate-600 rounded-full">
+                                ${jumlahTp} TP
+                            </span>
+                            <div class="text-right">
+                                <span class="text-[10px] text-slate-400 block uppercase font-bold">Rata-Rata</span>
+                                <span id="avg-${CSS.escape(nama)}" class="text-sm font-extrabold text-blue-700">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2">
+                        ${inputsHTML}
+                    </div>
+                `;
+                container.appendChild(mapelCard);
+                index++;
+            }
+        }
+
+        function updateIdentitas() {
+            const nama = document.getElementById('input-nama').value || 'Belum ada nama';
+            const absen = document.getElementById('input-absen').value || '-';
+            
+            document.getElementById('preview-nama').innerText = nama;
+            document.getElementById('preview-absen').innerText = absen;
+        }
+
+        function hitungRataRata() {
+            let totalSemuaMapel = 0;
+            let jumlahMapel = Object.keys(mapelData).length;
+            let mapelScores = {};
+            let maxScore = -1;
+            let minScore = 101;
+            let maxName = "-";
+            let minName = "-";
+
+            for (const [nama, jumlahTp] of Object.entries(mapelData)) {
+                let totalTpMapel = 0;
+                let terisiCount = 0;
+
+                for (let i = 1; i <= jumlahTp; i++) {
+                    const input = document.querySelector(`input[data-mapel="${nama}"][data-tp="${i}"]`);
+                    if (input && input.value !== "") {
+                        let val = parseFloat(input.value);
+                        if (!isNaN(val)) {
+                            totalTpMapel += val;
+                            terisiCount++;
+                        }
+                    }
+                }
+
+                // Hitung rata-rata mapel (jika ada yang diisi, bagi dengan jumlah TP, jika kosong 0)
+                let rataMapel = terisiCount > 0 ? (totalTpMapel / jumlahTp) : 0;
+                mapelScores[nama] = rataMapel;
+                totalSemuaMapel += rataMapel;
+
+                // Update UI Per Mapel
+                const avgEl = document.getElementById(`avg-${CSS.escape(nama)}`);
+                if (avgEl) {
+                    avgEl.innerText = rataMapel.toFixed(2);
+                }
+
+                if (terisiCount > 0) {
+                    if (rataMapel > maxScore) {
+                        maxScore = rataMapel;
+                        maxName = nama;
+                    }
+                    if (rataMapel < minScore) {
+                        minScore = rataMapel;
+                        minName = nama;
+                    }
+                }
+            }
+
+            let rataRaporKeseluruhan = totalSemuaMapel / jumlahMapel;
+
+            // Update Tampilan Rata Rapor Utama
+            document.getElementById('display-rata-rapor').innerText = rataRaporKeseluruhan.toFixed(2);
+
+            // Predikat
+            let predikatText = "-";
+            let predikatClass = "bg-blue-500/20 text-blue-200 border-blue-400/30";
+            if (rataRaporKeseluruhan >= 90) {
+                predikatText = "Sangat Baik (A)";
+                predikatClass = "bg-emerald-500/20 text-emerald-300 border-emerald-400/30";
+            } else if (rataRaporKeseluruhan >= 80) {
+                predikatText = "Baik (B)";
+                predikatClass = "bg-blue-500/20 text-blue-300 border-blue-400/30";
+            } else if (rataRaporKeseluruhan >= 75) {
+                predikatText = "Cukup (C)";
+                predikatClass = "bg-amber-500/20 text-amber-300 border-amber-400/30";
+            } else if (rataRaporKeseluruhan > 0) {
+                predikatText = "Perlu Bimbingan (D)";
+                predikatClass = "bg-rose-500/20 text-rose-300 border-rose-400/30";
+            }
+
+            const predikatEl = document.getElementById('display-predikat');
+            predikatEl.className = `mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${predikatClass}`;
+            predikatEl.innerHTML = `<i class="fa-solid fa-award"></i> <span>Predikat: ${predikatText}</span>`;
+
+            // Statistik
+            document.getElementById('stat-highest').innerText = maxScore !== -1 ? `${maxName} (${maxScore.toFixed(2)})` : "-";
+            document.getElementById('stat-lowest').innerText = minScore !== 101 ? `${minName} (${minScore.toFixed(2)})` : "-";
+
+            // Update Sidebar List
+            updateSidebarList(mapelScores);
+        }
+
+        function updateSidebarList(scores) {
+            const container = document.getElementById('sidebar-mapel-list');
+            container.innerHTML = '';
+
+            for (const [nama, nilai] of Object.entries(scores)) {
+                const item = document.createElement('div');
+                item.className = "flex justify-between items-center text-xs py-2 border-b border-slate-100 last:border-none";
+                item.innerHTML = `
+                    <span class="font-medium text-slate-700 truncate pr-2 w-36" title="${nama}">${nama}</span>
+                    <span class="font-bold text-slate-900 bg-slate-100 px-2 py-1 rounded-lg">${nilai.toFixed(2)}</span>
+                `;
+                container.appendChild(item);
+            }
+        }
+
+        function isiSampleData() {
+            document.getElementById('input-nama').value = "Andi Pratama";
+            document.getElementById('input-absen').value = "05";
+            updateIdentitas();
+
+            for (const [nama, jumlahTp] of Object.entries(mapelData)) {
+                for (let i = 1; i <= jumlahTp; i++) {
+                    const input = document.querySelector(`input[data-mapel="${nama}"][data-tp="${i}"]`);
+                    if (input) {
+                        // Random nilai antara 78 s.d 95
+                        let randomVal = (Math.random() * (95 - 78) + 78).toFixed(1);
+                        input.value = randomVal;
+                    }
+                }
+            }
+            hitungRataRata();
+        }
+
+        function resetData() {
+            document.getElementById('input-nama').value = "";
+            document.getElementById('input-absen').value = "";
+            updateIdentitas();
+
+            const inputs = document.querySelectorAll('.tp-input');
+            inputs.forEach(input => input.value = "");
+            hitungRataRata();
+        }
+
+        function cetakRapor() {
+            const nama = document.getElementById('input-nama').value || 'Siswa (Belum diisi)';
+            const absen = document.getElementById('input-absen').value || '-';
+
+            document.getElementById('modal-nama').innerText = nama;
+            document.getElementById('modal-absen-kelas').innerText = `${absen} / Kelas XI IPS`;
+
+            const tbody = document.getElementById('modal-tabel-body');
+            tbody.innerHTML = '';
+
+            let i = 1;
+            let totalSemua = 0;
+            for (const [namaMapel, jumlahTp] of Object.entries(mapelData)) {
+                let totalTpMapel = 0;
+                let terisi = 0;
+                for (let t = 1; t <= jumlahTp; t++) {
+                    const inp = document.querySelector(`input[data-mapel="${namaMapel}"][data-tp="${t}"]`);
+                    if (inp && inp.value !== "") {
+                        totalTpMapel += parseFloat(inp.value) || 0;
+                        terisi++;
+                    }
+                }
+                let avg = terisi > 0 ? (totalTpMapel / jumlahTp) : 0;
+                totalSemua += avg;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="p-3 pl-4 text-slate-500 font-medium">${i}</td>
+                    <td class="p-3 font-bold text-slate-800">${namaMapel}</td>
+                    <td class="p-3 text-center text-slate-600 font-medium">${jumlahTp} TP</td>
+                    <td class="p-3 pr-4 text-right font-extrabold text-blue-900">${avg.toFixed(2)}</td>
+                `;
+                tbody.appendChild(tr);
+                i++;
+            }
+
+            let rataTotal = totalSemua / Object.keys(mapelData).length;
+            document.getElementById('modal-rata-total').innerText = rataTotal.toFixed(2);
+
+            // Set Tanggal Hari Ini
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('tanggal-sekarang').innerText = new Date().toLocaleDateString('id-ID', options);
+
+            // Tampilkan Modal
+            document.getElementById('print-modal').classList.remove('hidden');
+        }
+
+        function tutupModalCetak() {
+            document.getElementById('print-modal').classList.add('hidden');
+        }
+
+        // Jalankan saat pertama load
+        window.onload = function() {
+            initMapelForm();
+            hitungRataRata();
+        };
+    </script>
+</body>
+</html>
